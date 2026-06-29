@@ -1,0 +1,1343 @@
+/* ==========================================================================
+   DESIGN SYSTEM & CSS VARIABLES
+   ========================================================================== */
+:root {
+    /* Color Palette */
+    --color-bg-start: #f2faf6;     /* Pastel Mint Green */
+    --color-bg-end: #e0f2f1;       /* Soft pastel tosca */
+    --color-primary: #00897b;      /* Principal Tosca/Teal */
+    --color-primary-light: #4db6ac;/* Light Tosca */
+    --color-primary-dark: #004d40; /* Dark Tosca for readable text */
+    --color-mint: #81c784;         /* Mint Accent */
+    --color-mint-light: #e8f5e9;   /* Warm Mint background */
+    --color-pink-accent: #ff4081;  /* Romance pink */
+    --color-white: #ffffff;
+    --color-text-main: #1b4d3e;    /* Deep forest mint green for body text */
+    --color-text-sub: #00796b;     /* Muted teal for sub-headers */
+    
+    /* Typography */
+    --font-headers: 'Quicksand', sans-serif;
+    --font-body: 'Outfit', sans-serif;
+    --font-handwritten: 'Caveat', cursive;
+    --font-romantic: 'Playfair Display', serif;
+
+    /* Transitions & Shadows */
+    --transition-smooth: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-medium: all 0.4s ease-in-out;
+    --transition-fast: all 0.2s ease;
+    --shadow-soft: 0 10px 30px rgba(0, 77, 64, 0.06);
+    --shadow-hover: 0 20px 45px rgba(0, 77, 64, 0.12);
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.45);
+    --glass-blur: blur(15px);
+
+    /* Envelope Responsive Scale Dimensions */
+    --env-w: 300px;
+    --env-h: 180px;
+    --env-half-w: 150px;
+    --env-half-h: 90px;
+    --env-top-offset: 75px;
+    --paper-w: 276px;
+    --paper-h: 250px;
+    --paper-pull-y: -210px;
+    --paper-active-h: 340px;
+}
+
+/* ==========================================================================
+   RESET & GLOBAL STYLES
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    position: relative;
+    background-color: var(--color-bg-start);
+    padding: 20px 0;
+}
+
+/* Background animated gradient */
+.bg-gradient {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(135deg, var(--color-bg-start), var(--color-bg-end), #f9fbe7, #e0f7fa, var(--color-bg-start));
+    background-size: 400% 400%;
+    z-index: -3;
+    animation: gradientShift 22s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ==========================================================================
+   WARM DECORATIONS (Butterflies, Clouds, Hearts)
+   ========================================================================== */
+.floating-decorations-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.float-item {
+    position: absolute;
+    user-select: none;
+    pointer-events: none;
+}
+
+.float-butterfly {
+    font-size: 1.5rem;
+    opacity: 0.55;
+    animation: floatUp 15s linear infinite, flutter 1.2s ease-in-out infinite alternate;
+}
+
+.float-heart {
+    color: var(--color-pink-accent);
+    font-size: 1.2rem;
+    opacity: 0.45;
+    animation: floatUp 12s linear infinite;
+}
+
+.float-cloud {
+    font-size: 3rem;
+    opacity: 0.25;
+    filter: blur(2px);
+    animation: floatHorizontal 25s linear infinite;
+}
+
+/* Spawning animations */
+@keyframes floatUp {
+    0% {
+        transform: translateY(110vh) translateX(0) rotate(0deg) scale(0.7);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-15vh) translateX(70px) rotate(180deg) scale(1.1);
+        opacity: 0;
+    }
+}
+
+@keyframes floatHorizontal {
+    0% {
+        transform: translateX(-12vw) translateY(0) scale(0.8);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.35;
+    }
+    90% {
+        opacity: 0.35;
+    }
+    100% {
+        transform: translateX(112vw) translateY(-40px) scale(1.2);
+        opacity: 0;
+    }
+}
+
+@keyframes flutter {
+    0% {
+        transform: rotate(-10deg) scaleX(1);
+    }
+    100% {
+        transform: rotate(15deg) scaleX(0.5);
+    }
+}
+
+/* ==========================================================================
+   SAKURA PARTICLES SYSTEM
+   ========================================================================== */
+.sakura-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+.sakura-container.active {
+    opacity: 1;
+}
+
+.sakura-petal {
+    position: absolute;
+    background: linear-gradient(135deg, #ffffff 0%, #ffebf0 100%);
+    border-radius: 50% 0 50% 50%;
+    opacity: 0.8;
+    transform-origin: left top;
+    animation: fall linear infinite;
+    box-shadow: 0 2px 4px rgba(255, 64, 129, 0.05);
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-5vh) translateX(0) rotate(0deg) scale(0.7);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(105vh) translateX(120px) rotate(270deg) scale(1.1);
+        opacity: 0;
+    }
+}
+
+/* ==========================================================================
+   CONFETTI SYSTEM
+   ========================================================================== */
+.confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 99;
+    overflow: hidden;
+}
+
+.confetti-piece {
+    position: absolute;
+    font-size: 1.5rem;
+    user-select: none;
+    pointer-events: none;
+    animation: explodeConfetti 1.5s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes explodeConfetti {
+    0% {
+        transform: translate(0, 0) scale(1.5) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--x), var(--y)) scale(0.4) rotate(var(--r));
+        opacity: 0;
+    }
+}
+
+/* ==========================================================================
+   FLOATING AUDIO CONTROL
+   ========================================================================== */
+.floating-audio-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--color-white);
+    border: var(--glass-border);
+    color: var(--color-primary);
+    box-shadow: 0 5px 15px rgba(0, 137, 123, 0.18);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    transition: var(--transition-fast);
+    backdrop-filter: var(--glass-blur);
+    animation: floatBtn 4s ease-in-out infinite;
+}
+
+.floating-audio-btn:hover {
+    transform: scale(1.15);
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    box-shadow: 0 8px 25px rgba(0, 137, 123, 0.3);
+}
+
+.floating-audio-btn:active {
+    transform: scale(0.95);
+}
+
+.floating-audio-btn.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.5);
+}
+
+@keyframes floatBtn {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-7px); }
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================================================
+   APPLICATION CONTAINER & SPA TRANSITIONS
+   ========================================================================== */
+.app-container {
+    width: 90%;
+    max-width: 650px;
+    margin: auto 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    align-items: center;
+    perspective: 1000px;
+}
+
+.page-section {
+    grid-area: 1 / 1 / 2 / 2;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(30px) scale(0.97);
+    transition: opacity 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+                transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.page-section.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+    z-index: 2;
+}
+
+/* ==========================================================================
+   AESTHETIC GLASS CARDS
+   ========================================================================== */
+.glass-card {
+    background: var(--glass-bg);
+    border: var(--glass-border);
+    backdrop-filter: var(--glass-blur);
+    border-radius: 28px;
+    box-shadow: var(--shadow-soft);
+    padding: 45px 35px;
+    width: 100%;
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 7px;
+    background: linear-gradient(90deg, var(--color-primary-light), var(--color-mint), var(--color-pink-accent));
+}
+
+.glass-card:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+/* Typography styles inside cards */
+h1 {
+    font-family: var(--font-headers);
+    font-weight: 700;
+    font-size: 2.3rem;
+    color: var(--color-primary-dark);
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+h2.section-title {
+    font-family: var(--font-headers);
+    font-weight: 700;
+    font-size: 1.9rem;
+    color: var(--color-primary-dark);
+    text-align: center;
+    margin-bottom: 6px;
+}
+
+.subtitle, .section-subtitle {
+    font-size: 0.95rem;
+    color: var(--color-text-sub);
+    margin-bottom: 26px;
+    line-height: 1.5;
+}
+
+.subtitle {
+    text-align: center;
+}
+
+.section-subtitle {
+    text-align: center;
+}
+
+/* ==========================================================================
+   BUTTONS & INPUTS
+   ========================================================================== */
+.btn {
+    font-family: var(--font-headers);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 12px 24px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 137, 123, 0.28);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-nav {
+    min-width: 120px;
+}
+
+.btn-secondary {
+    background-color: var(--color-white);
+    color: var(--color-primary);
+    border: 1px solid rgba(0, 137, 123, 0.25);
+}
+
+.btn-secondary:hover {
+    background-color: #f1faf6;
+    color: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.04);
+}
+
+.btn-secondary:active {
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   PAGE 1: PASSWORD GATE
+   ========================================================================== */
+.gate-card {
+    text-align: center;
+}
+
+/* Inner card decorative items */
+.card-deco-heart, .card-deco-flower {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.18;
+    font-size: 1.5rem;
+    user-select: none;
+}
+
+.deco-1 { top: 20px; left: 20px; transform: rotate(-15deg); }
+.deco-2 { bottom: 20px; right: 20px; transform: rotate(15deg); }
+.deco-3 { top: 20px; right: 20px; transform: rotate(10deg); }
+.deco-4 { bottom: 20px; left: 20px; transform: rotate(-10deg); }
+
+.card-header {
+    text-align: center;
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.heart-icon {
+    color: var(--color-pink-accent);
+    margin-bottom: 12px;
+    animation: heartbeat 1.6s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+.input-group {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+.input-group input {
+    flex: 1;
+    padding: 15px 18px;
+    border-radius: 12px;
+    border: 2px solid rgba(0, 137, 123, 0.22);
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    color: var(--color-text-main);
+    background-color: rgba(255, 255, 255, 0.9);
+    transition: var(--transition-fast);
+    outline: none;
+    text-align: center;
+    letter-spacing: 1.5px;
+}
+
+.input-group input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(0, 137, 123, 0.18);
+}
+
+.hint-text {
+    font-size: 0.82rem;
+    color: var(--color-text-sub);
+    text-align: center;
+    font-style: italic;
+}
+
+.shake-input {
+    animation: shakeEffect 0.5s ease-in-out;
+    border-color: #ff5252 !important;
+    box-shadow: 0 0 0 3px rgba(255, 82, 82, 0.2) !important;
+}
+
+@keyframes shakeEffect {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+}
+
+/* ==========================================================================
+   PAGE 2: MEMORY SCRAPBOOK & POLAROIDS
+   ========================================================================== */
+.scrapbook-layout {
+    position: relative;
+}
+
+.carousel-container {
+    position: relative;
+    width: 100%;
+    margin-top: 15px;
+    overflow: visible;
+}
+
+.carousel-track-container {
+    width: 100%;
+    overflow: visible;
+}
+
+.carousel-track {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+}
+
+.carousel-slide {
+    grid-area: 1 / 1 / 2 / 2;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(30px) scale(0.96);
+    transition: opacity 0.6s ease-in-out, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.carousel-slide.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0) scale(1);
+    z-index: 2;
+}
+
+/* Polaroid Card Layout */
+.polaroid-card {
+    background-color: var(--color-white);
+    padding: 16px 16px 28px 16px;
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12), 
+                0 1px 3px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.polaroid-img-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background-color: #f7f7f7;
+    border: 1px solid rgba(0,0,0,0.06);
+}
+
+.polaroid-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+.polaroid-card:hover .polaroid-image {
+    transform: scale(1.04);
+}
+
+/* Washi Tape styling */
+.washi-tape {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    width: 110px;
+    height: 28px;
+    background-color: rgba(128, 203, 196, 0.6);
+    backdrop-filter: blur(1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    z-index: 10;
+    border-left: 2px dashed rgba(255, 255, 255, 0.4);
+    border-right: 2px dashed rgba(255, 255, 255, 0.4);
+}
+
+.tape-angle-left {
+    transform: translateX(-50%) rotate(-6deg);
+    background-color: rgba(128, 203, 196, 0.55);
+}
+
+.tape-angle-right {
+    transform: translateX(-50%) rotate(5deg);
+    background-color: rgba(165, 214, 167, 0.55);
+}
+
+.tape-angle-straight {
+    transform: translateX(-50%) rotate(1deg);
+    background-color: rgba(255, 224, 130, 0.55);
+}
+
+/* Sticker Overlays */
+.polaroid-sticker {
+    position: absolute;
+    font-size: 1.8rem;
+    pointer-events: none;
+    z-index: 3;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+    animation: stickerPulse 2s infinite alternate;
+}
+
+.sticker-heart { bottom: 10px; right: 10px; }
+.sticker-star { top: 10px; left: 10px; animation-delay: 0.5s; }
+.sticker-flower { bottom: 10px; left: 10px; animation-delay: 1s; }
+
+@keyframes stickerPulse {
+    0% { transform: scale(1) rotate(0deg); }
+    100% { transform: scale(1.08) rotate(5deg); }
+}
+
+/* Polaroid Text Styling (Handwritten feel) */
+.polaroid-info {
+    margin-top: 15px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.polaroid-metadata {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+}
+
+.polaroid-date {
+    font-family: var(--font-body);
+}
+
+.polaroid-location {
+    font-family: var(--font-body);
+}
+
+.polaroid-story {
+    font-family: var(--font-handwritten);
+    font-size: 1.45rem;
+    line-height: 1.3;
+    color: #4e342e; /* Warm brown ink color */
+    margin-top: 4px;
+}
+
+/* Carousel Control modifications for scrapbook */
+.carousel-button {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 137, 123, 0.15);
+}
+
+.carousel-button:hover {
+    box-shadow: 0 4px 12px rgba(0, 137, 123, 0.25);
+}
+
+.carousel-nav {
+    bottom: -32px; /* Pull indicators down outside the polaroid body */
+}
+
+.carousel-indicator {
+    background: rgba(0, 137, 123, 0.25);
+}
+
+.carousel-indicator.active {
+    background: var(--color-primary);
+}
+
+/* Add extra padding at the bottom of gallery card to contain dots */
+.gallery-card {
+    padding-bottom: 55px;
+}
+
+/* ==========================================================================
+   PAGE 3: LOVE JAR
+   ========================================================================== */
+.jar-card {
+    padding-bottom: 35px;
+}
+
+.jar-interactive-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 0;
+    position: relative;
+}
+
+.love-jar-svg-wrapper {
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+}
+
+.love-jar-svg-wrapper:hover {
+    transform: scale(1.06) translateY(-5px);
+}
+
+/* Glowing Sparkles on Jar Container */
+.jar-sparkle {
+    position: absolute;
+    font-size: 1.2rem;
+    pointer-events: none;
+    color: #ffd54f;
+    animation: sparkleTwinkle 2s infinite alternate;
+}
+
+.sparkle-1 { top: 0; left: 30px; animation-delay: 0.3s; }
+.sparkle-2 { top: 50px; right: 20px; animation-delay: 0.8s; }
+.sparkle-3 { bottom: 20px; left: 10px; animation-delay: 1.2s; }
+.sparkle-4 { bottom: 40px; right: 30px; animation-delay: 0s; }
+
+@keyframes sparkleTwinkle {
+    0% { opacity: 0.3; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1.2) rotate(15deg); }
+}
+
+.shake-jar {
+    animation: jarWiggle 0.6s ease-in-out;
+}
+
+@keyframes jarWiggle {
+    0%, 100% { transform: rotate(0deg) scale(1.06); }
+    15% { transform: rotate(-8deg) scale(1.06); }
+    30% { transform: rotate(7deg) scale(1.06); }
+    45% { transform: rotate(-5deg) scale(1.06); }
+    60% { transform: rotate(4deg) scale(1.06); }
+    75% { transform: rotate(-2deg) scale(1.06); }
+}
+
+/* Floating Scroll Paper Element (Animate out of jar) */
+.flying-scroll {
+    position: absolute;
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0;
+}
+
+.flying-scroll.fly {
+    animation: flyOutJar 0.7s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes flyOutJar {
+    0% {
+        transform: translate(0, 50px) scale(0.2) rotate(0deg);
+        opacity: 0;
+    }
+    30% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(0, -130px) scale(1.6) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Modal Popup: Scroll Paper style */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(27, 77, 62, 0.45);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content.scroll-paper {
+    background: #fffdf6;
+    border: 2px solid #e0d4b0;
+    border-radius: 14px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15), 
+                inset 0 0 50px rgba(224, 212, 176, 0.25);
+    padding: 40px 30px;
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    position: relative;
+    transform: scale(0.85) rotate(-3deg);
+    transition: transform 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-overlay.active .modal-content.scroll-paper {
+    transform: scale(1) rotate(0deg);
+}
+
+.scroll-seal {
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+}
+
+.scroll-body {
+    border-top: 1px dashed #dcd0a8;
+    border-bottom: 1px dashed #dcd0a8;
+    padding: 30px 10px;
+    margin: 15px 0 25px 0;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Typewriter Blinking Cursor character */
+.message-text {
+    font-family: var(--font-headers);
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--color-primary-dark);
+}
+
+.typing-cursor::after {
+    content: ' |';
+    font-weight: normal;
+    color: var(--color-pink-accent);
+    animation: cursorBlink 0.8s infinite;
+}
+
+@keyframes cursorBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* ==========================================================================
+   PAGE 4: STICKY WISHES BOARD (Cork Bulletin Board)
+   ========================================================================== */
+.cork-board {
+    background-color: #d8c2b5;
+    background-image: 
+        radial-gradient(rgba(0, 0, 0, 0.12) 15%, transparent 16%), 
+        radial-gradient(rgba(0, 0, 0, 0.12) 15%, transparent 16%);
+    background-size: 4px 4px;
+    background-position: 0 0, 2px 2px;
+    border: 12px solid #8d6e63; /* Elegant Wooden Frame border */
+    border-radius: 20px;
+    box-shadow: inset 0 10px 25px rgba(0,0,0,0.22), 0 15px 35px rgba(0,0,0,0.15);
+    padding: 40px 25px;
+    position: relative;
+}
+
+/* Darker texts on corkboard headings for readability */
+.text-light-bg {
+    color: #4e342e !important;
+}
+
+.cork-texture-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.05) 0%, rgba(0,0,0,0.05) 100%);
+}
+
+.wishes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 20px;
+    margin-top: 25px;
+}
+
+/* Paper notes pinned to corkboard */
+.sticky-note {
+    background: #fffdf5;
+    padding: 26px 20px 20px 20px;
+    position: relative;
+    border-radius: 2px;
+    box-shadow: 2px 8px 15px rgba(0, 0, 0, 0.15), 
+                0 2px 4px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: var(--transition-smooth);
+    min-height: 190px;
+}
+
+/* Beautiful Push Pin */
+.push-pin {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+    z-index: 5;
+}
+
+.push-pin::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 12px;
+    background: #b0bec5;
+    top: 10px;
+    left: 4px;
+    transform: rotate(15deg);
+    box-shadow: 1px 2px 3px rgba(0,0,0,0.2);
+}
+
+.pin-red { background: #ef5350; }
+.pin-blue { background: #42a5f5; }
+.pin-yellow { background: #ffca28; }
+.pin-green { background: #66bb6a; }
+
+/* Rotations of the sticky notes */
+.note-color-1 { background-color: #f1f8e9; transform: rotate(-2.5deg); }
+.note-color-2 { background-color: #e0f2f1; transform: rotate(1.8deg); }
+.note-color-3 { background-color: #fffde7; transform: rotate(-1.5deg); }
+.note-color-4 { background-color: #fce4ec; transform: rotate(2.2deg); }
+
+/* Wiggle and Lift note on hover */
+.sticky-note:hover {
+    transform: scale(1.05) translateY(-5px) rotate(0deg);
+    box-shadow: 4px 15px 25px rgba(0, 0, 0, 0.22);
+    z-index: 10;
+    animation: pinWiggle 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes pinWiggle {
+    0% { transform: scale(1.05) translateY(-5px) rotate(-1deg); }
+    100% { transform: scale(1.05) translateY(-5px) rotate(1deg); }
+}
+
+.note-content {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: #3e2723;
+    font-style: italic;
+    margin-bottom: 12px;
+}
+
+.note-author {
+    font-family: var(--font-handwritten);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    text-align: right;
+}
+
+/* ==========================================================================
+   PAGE 5: DIGITAL ENVELOPE & LOVE LETTER
+   ========================================================================== */
+.letter-section-card {
+    padding-bottom: 40px;
+}
+
+.envelope-container {
+    position: relative;
+    width: 100%;
+    height: 380px; /* Leave height for the letter sheet to expand upward */
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 20px;
+    margin-top: 15px;
+}
+
+.envelope-interactive {
+    position: relative;
+    width: var(--env-w);
+    height: var(--env-h);
+    background: #00796b; /* Muted deep teal back */
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.envelope-interactive:hover {
+    transform: translateY(-5px);
+}
+
+/* Letter Paper sheet (Slides up out of envelope) */
+.love-letter-paper {
+    position: absolute;
+    width: var(--paper-w);
+    height: var(--paper-h);
+    background-color: #fffdf5;
+    border-radius: 4px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    left: 12px;
+    top: 5px;
+    padding: 20px 18px;
+    color: #4e342e;
+    font-family: var(--font-handwritten);
+    font-size: 1.3rem;
+    line-height: 1.4;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), 
+                opacity 0.4s ease,
+                z-index 0s linear 0.3s;
+    z-index: 1; /* Tucked behind front flaps initially */
+    overflow-y: auto;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.letter-salutation {
+    font-family: var(--font-handwritten);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--color-primary-dark);
+}
+
+.letter-body-text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.letter-body-text p {
+    text-align: left;
+}
+
+.letter-sign {
+    margin-top: 15px;
+    text-align: right;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* Envelope Flaps */
+.envelope-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: #00695c;
+    border-radius: 8px;
+    z-index: 0;
+}
+
+.envelope-front {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-right: var(--env-half-w) solid #00897b;
+    border-bottom: var(--env-half-h) solid #00897b;
+    border-left: var(--env-half-w) solid #26a69a;
+    border-top: var(--env-half-h) solid transparent;
+    border-radius: 8px;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.envelope-top-flap {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: var(--env-half-w) solid transparent;
+    border-right: var(--env-half-w) solid transparent;
+    border-top: var(--env-half-h) solid #005b4f;
+    top: 0;
+    left: 0;
+    transform-origin: top;
+    transition: transform 0.4s ease 0.2s, z-index 0s linear 0.4s;
+    z-index: 4;
+    pointer-events: none;
+}
+
+/* Wax Seal heart button */
+.wax-heart-seal {
+    position: absolute;
+    top: var(--env-top-offset);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #ffeb3b;
+    border: 2px solid #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.18);
+    z-index: 5;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.wax-heart-seal svg {
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.15));
+}
+
+/* Opened Envelope styles */
+.envelope-interactive.opened {
+    cursor: default;
+}
+
+.envelope-interactive.opened:hover {
+    transform: none; /* stop float-up hover when open */
+}
+
+.envelope-interactive.opened .envelope-top-flap {
+    transform: rotateX(180deg);
+    z-index: 0; /* flip behind back */
+    transition: transform 0.4s ease, z-index 0s linear 0s;
+}
+
+.envelope-interactive.opened .love-letter-paper {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(var(--paper-pull-y)) scale(1.04);
+    z-index: 10; /* move in front of front flaps */
+    height: var(--paper-active-h); /* stretch height when pulled out */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1) 0.3s,
+                opacity 0.4s ease 0.3s;
+}
+
+.envelope-interactive.opened .wax-heart-seal {
+    opacity: 0;
+    transform: translateX(-50%) translateY(30px) scale(0.5);
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   GLOBAL NAVIGATION (NEXT/BACK)
+   ========================================================================== */
+.global-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-top: 25px;
+    z-index: 50;
+    padding: 0 10px;
+    opacity: 0;
+    animation: navFadeIn 0.8s forwards;
+}
+
+.global-nav.hidden {
+    display: none !important;
+}
+
+@keyframes navFadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.btn-nav.disabled {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   MEDIA QUERIES (RESPONSIVENESS)
+   ========================================================================== */
+@media (max-width: 600px) {
+    :root {
+        --env-w: 260px;
+        --env-h: 156px;
+        --env-half-w: 130px;
+        --env-half-h: 78px;
+        --env-top-offset: 60px;
+        --paper-w: 236px;
+        --paper-h: 220px;
+        --paper-pull-y: -170px;
+        --paper-active-h: 290px;
+    }
+
+    .app-container {
+        width: 92%;
+        margin: 15px auto;
+    }
+    
+    .glass-card {
+        padding: 30px 18px;
+        border-radius: 24px;
+    }
+    
+    h1 {
+        font-size: 1.9rem;
+    }
+    
+    h2.section-title {
+        font-size: 1.55rem;
+    }
+    
+    .polaroid-story {
+        font-size: 1.25rem;
+    }
+
+    /* Corkboard Responsive sizing */
+    .cork-board {
+        border-width: 6px;
+        padding: 24px 15px;
+    }
+    
+    .wishes-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .sticky-note {
+        min-height: auto;
+        padding-top: 22px;
+    }
+    
+    .envelope-container {
+        height: 340px;
+    }
+    
+    .love-letter-paper {
+        left: 12px;
+    }
+    
+    .floating-audio-btn {
+        bottom: 16px;
+        right: 16px;
+        width: 44px;
+        height: 44px;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Input group stack for password gate */
+    .input-group {
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .input-group input {
+        width: 100%;
+    }
+
+    .input-group .btn {
+        width: 100%;
+    }
+
+    /* Nav buttons share space */
+    .btn-nav {
+        min-width: auto;
+        flex: 1;
+    }
+
+    /* Smaller carousel buttons on phones */
+    .carousel-button {
+        width: 32px;
+        height: 32px;
+    }
+
+    .carousel-button-left {
+        left: 6px;
+    }
+
+    .carousel-button-right {
+        right: 6px;
+    }
+}
+
+@media (max-width: 380px) {
+    :root {
+        --env-w: 220px;
+        --env-h: 132px;
+        --env-half-w: 110px;
+        --env-half-h: 66px;
+        --env-top-offset: 50px;
+        --paper-w: 196px;
+        --paper-h: 200px;
+        --paper-pull-y: -140px;
+        --paper-active-h: 250px;
+    }
+
+    .envelope-container {
+        height: 290px;
+    }
+
+    .love-letter-paper {
+        left: 12px;
+    }
+}

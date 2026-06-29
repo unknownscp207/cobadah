@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sebuah website kenangan manis dan ucapan selamat yang estetik dan interaktif.">
+    <title>Our Sweet Journey</title>
+    <!-- Google Fonts: Quicksand (Cute headers), Outfit (Clean text), Caveat (Handwriting style), Playfair Display (Serif romantic) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Local Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Background Soft Gradient Overlay -->
+    <div class="bg-gradient"></div>
+
+    <!-- Background Floating Decorations (Butterflies, Clouds, Hearts) -->
+    <div id="floating-decorations-container" class="floating-decorations-container"></div>
+
+    <!-- Sakura Particles Container (Initially inactive/hidden) -->
+    <div id="sakura-container" class="sakura-container"></div>
+
+    <!-- Confetti Explosion Container -->
+    <div id="confetti-container" class="confetti-container"></div>
+
+    <!-- Audio Element (Background Music) -->
+    <audio id="bg-music" loop>
+        <source src="music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Floating Audio Control (Hidden initially, shown after page 1) -->
+    <button id="floating-audio-btn" class="floating-audio-btn hidden" aria-label="Toggle Music">
+        <!-- Play Icon (Show when paused) -->
+        <svg class="icon-play" viewBox="0 0 24 24" width="24" height="24">
+            <path fill="currentColor" d="M8 5v14l11-7z"/>
+        </svg>
+        <!-- Pause Icon (Show when playing) -->
+        <svg class="icon-pause hidden" viewBox="0 0 24 24" width="24" height="24">
+            <path fill="currentColor" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+        </svg>
+    </button>
+
+    <!-- Main App Container -->
+    <main class="app-container">
+
+        <!-- Halaman 1: Password Gate -->
+        <section id="page-1" class="page-section active">
+            <div class="glass-card gate-card fade-in">
+                <!-- Decorative Elements inside card -->
+                <div class="card-deco-heart deco-1">♥</div>
+                <div class="card-deco-heart deco-2">♥</div>
+                <div class="card-deco-flower deco-3">🌸</div>
+                <div class="card-deco-flower deco-4">🌸</div>
+                
+                <div class="card-header">
+                    <div class="heart-icon">
+                        <svg viewBox="0 0 24 24" width="64" height="64">
+                            <path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                    <h1>Our Sweet Journey</h1>
+                    <p class="subtitle">Sebuah gerbang kecil menuju momen berharga kita.</p>
+                </div>
+                <div class="card-body">
+                    <div class="input-group">
+                        <input type="text" id="password-input" placeholder="DD-MM-YYYY" autocomplete="off" maxlength="10">
+                        <button id="unlock-btn" class="btn btn-primary">Buka</button>
+                    </div>
+                    <p class="hint-text">Hint: Masukkan tanggal jadian kita (Format: DD-MM-YYYY)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Halaman 2: Photo Gallery Scrapbook Album -->
+        <section id="page-2" class="page-section">
+            <div class="glass-card gallery-card scrapbook-layout">
+                <h2 class="section-title">Memory Scrapbook</h2>
+                <p class="section-subtitle">Kumpulan polaroid momen manis perjalanan cinta kita.</p>
+                
+                <div class="carousel-container scrapbook-carousel">
+                    <div class="carousel-track-container">
+                        <ul class="carousel-track">
+                            <!-- Polaroid Card 1 -->
+                            <li class="carousel-slide polaroid-card active">
+                                <div class="washi-tape tape-angle-left"></div>
+                                <div class="polaroid-img-wrapper">
+                                    <img src="assets/photo1.png" alt="Pertama Kali Jalan" class="carousel-image">
+                                    <div class="polaroid-sticker sticker-heart">❤️</div>
+                                </div>
+                                <div class="polaroid-info">
+                                    <div class="polaroid-metadata">
+                                        <span class="polaroid-date">25 Desember 2021</span>
+                                        <span class="polaroid-location">📍 Tebing Koja</span>
+                                    </div>
+                                    <p class="polaroid-story">Pertama kali kita pergi jalan-jalan jauh berdua. Pemandangannya indah sekali, tapi bagiku senyumanmu di sepanjang jalan tetap yang paling mengesankan.</p>
+                                </div>
+                            </li>
+                            <!-- Polaroid Card 2 -->
+                            <li class="carousel-slide polaroid-card">
+                                <div class="washi-tape tape-angle-right"></div>
+                                <div class="polaroid-img-wrapper">
+                                    <img src="assets/photo2.png" alt="Obrolan Hangat" class="carousel-image">
+                                    <div class="polaroid-sticker sticker-star">⭐</div>
+                                </div>
+                                <div class="polaroid-info">
+                                    <div class="polaroid-metadata">
+                                        <span class="polaroid-date">14 Februari 2022</span>
+                                        <span class="polaroid-location">📍 Coffee Shop</span>
+                                    </div>
+                                    <p class="polaroid-story">Cukup secangkir kopi hangat, obrolan kecil tentang hari kita, dan genggaman tanganmu. Momen sederhana ini selalu membuat hatiku merasa tenang dan utuh.</p>
+                                </div>
+                            </li>
+                            <!-- Polaroid Card 3 -->
+                            <li class="carousel-slide polaroid-card">
+                                <div class="washi-tape tape-angle-straight"></div>
+                                <div class="polaroid-img-wrapper">
+                                    <img src="assets/photo3.png" alt="Menatap Senja" class="carousel-image">
+                                    <div class="polaroid-sticker sticker-flower">🌸</div>
+                                </div>
+                                <div class="polaroid-info">
+                                    <div class="polaroid-metadata">
+                                        <span class="polaroid-date">09 Juli 2022</span>
+                                        <span class="polaroid-location">📍 Pantai Senja</span>
+                                    </div>
+                                    <p class="polaroid-story">Menatap langit senja yang perlahan menggelap di tepi pantai. Pada momen ini, aku berbisik dalam hati mengucapkan terima kasih karena semesta telah mempertemukan kita.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Slide Controls -->
+                    <button class="carousel-button carousel-button-left" aria-label="Previous Slide">
+                        <svg viewBox="0 0 24 24" width="24" height="24">
+                            <path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+                        </svg>
+                    </button>
+                    <button class="carousel-button carousel-button-right" aria-label="Next Slide">
+                        <svg viewBox="0 0 24 24" width="24" height="24">
+                            <path fill="currentColor" d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                        </svg>
+                    </button>
+
+                    <!-- Slide Indicators -->
+                    <div class="carousel-nav">
+                        <button class="carousel-indicator active"></button>
+                        <button class="carousel-indicator"></button>
+                        <button class="carousel-indicator"></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Halaman 3: Interactive Love Jar -->
+        <section id="page-3" class="page-section">
+            <div class="glass-card jar-card">
+                <h2 class="section-title">Love Jar</h2>
+                <p class="section-subtitle">Ketuk toplesnya untuk mengambil pesan manis acak!</p>
+
+                <div class="jar-interactive-container">
+                    <!-- Custom SVG Love Jar -->
+                    <div id="love-jar" class="love-jar-svg-wrapper">
+                        <!-- Floating sparkle icons outside jar -->
+                        <div class="jar-sparkle sparkle-1">✨</div>
+                        <div class="jar-sparkle sparkle-2">✨</div>
+                        <div class="jar-sparkle sparkle-3">✨</div>
+                        <div class="jar-sparkle sparkle-4">✨</div>
+
+                        <svg viewBox="0 0 200 250" class="love-jar-svg" width="200" height="250">
+                            <!-- Jar Lid / Tutup Toples -->
+                            <rect x="70" y="15" width="60" height="15" rx="5" fill="#a5d6a7" stroke="#2e7d32" stroke-width="3" />
+                            <rect x="65" y="30" width="70" height="8" rx="3" fill="#81c784" stroke="#2e7d32" stroke-width="3" />
+                            <!-- Lid Ribbon / Pita Toples -->
+                            <path d="M 65 38 Q 100 48 135 38" fill="none" stroke="#e91e63" stroke-width="4" />
+                            <path d="M 100 41 Q 95 65 80 75" fill="none" stroke="#e91e63" stroke-width="3" />
+                            <path d="M 100 41 Q 105 65 120 75" fill="none" stroke="#e91e63" stroke-width="3" />
+                            <!-- Jar Body / Badan Toples -->
+                            <path d="M 65 38 
+                                     C 55 45, 45 60, 45 80 
+                                     C 45 130, 40 210, 50 220 
+                                     C 60 230, 140 230, 150 220 
+                                     C 160 210, 155 130, 155 80 
+                                     C 155 60, 145 45, 135 38 Z" 
+                                  fill="rgba(255, 255, 255, 0.45)" stroke="#00897b" stroke-width="4" filter="drop-shadow(0px 8px 16px rgba(0, 137, 123, 0.15))" />
+                            <!-- Glass highlights -->
+                            <path d="M 55 90 C 55 120, 50 190, 60 210" fill="none" stroke="rgba(255, 255, 255, 0.7)" stroke-width="3" />
+                            
+                            <!-- Detailed SVG items inside the jar (folded letters & hearts) -->
+                            <!-- Little paper scroll 1 -->
+                            <rect x="75" y="180" width="18" height="10" rx="2" fill="#fff" stroke="#ff4081" stroke-width="1" transform="rotate(-15, 84, 185)"/>
+                            <line x1="79" y1="181" x2="79" y2="191" stroke="#ff4081" stroke-width="1" transform="rotate(-15, 84, 185)"/>
+                            
+                            <!-- Little paper scroll 2 -->
+                            <rect x="110" y="170" width="18" height="10" rx="2" fill="#fff9c4" stroke="#d4af37" stroke-width="1" transform="rotate(35, 119, 175)"/>
+                            <line x1="114" y1="171" x2="114" y2="181" stroke="#d4af37" stroke-width="1" transform="rotate(35, 119, 175)"/>
+
+                            <!-- Little paper scroll 3 -->
+                            <rect x="90" y="195" width="18" height="10" rx="2" fill="#e0f2f1" stroke="#00897b" stroke-width="1" transform="rotate(-5, 99, 200)"/>
+                            <line x1="94" y1="196" x2="94" y2="206" stroke="#00897b" stroke-width="1" transform="rotate(-5, 99, 200)"/>
+
+                            <!-- Hearts inside the jar (SVG elements) -->
+                            <path class="jar-heart heart-1" d="M 90 120 C 90 120, 85 110, 75 110 C 65 110, 65 125, 75 135 L 90 150 L 105 135 C 115 125, 115 110, 105 110 C 95 110, 90 120, 90 120 Z" fill="#ff4081" opacity="0.8" transform="scale(0.3) translate(110, 240) rotate(-10)"/>
+                            <path class="jar-heart heart-2" d="M 90 120 C 90 120, 85 110, 75 110 C 65 110, 65 125, 75 135 L 90 150 L 105 135 C 115 125, 115 110, 105 110 C 95 110, 90 120, 90 120 Z" fill="#ec407a" opacity="0.75" transform="scale(0.28) translate(300, 390) rotate(15)"/>
+                            <path class="jar-heart heart-3" d="M 90 120 C 90 120, 85 110, 75 110 C 65 110, 65 125, 75 135 L 90 150 L 105 135 C 115 125, 115 110, 105 110 C 95 110, 90 120, 90 120 Z" fill="#ff80ab" opacity="0.85" transform="scale(0.3) translate(200, 390) rotate(5)"/>
+                            <path class="jar-heart heart-4" d="M 90 120 C 90 120, 85 110, 75 110 C 65 110, 65 125, 75 135 L 90 150 L 105 135 C 115 125, 115 110, 105 110 C 95 110, 90 120, 90 120 Z" fill="#f48fb1" opacity="0.7" transform="scale(0.25) translate(250, 270) rotate(-20)"/>
+                            
+                            <!-- Label tag on jar -->
+                            <rect x="72" y="115" width="56" height="25" rx="3" fill="#fff9c4" stroke="#d4af37" stroke-width="1.5" />
+                            <text x="100" y="131" font-family="'Quicksand', sans-serif" font-weight="bold" font-size="10" fill="#2d6a4f" text-anchor="middle">♥ Pesan ♥</text>
+                        </svg>
+                    </div>
+
+                    <!-- Visual elements for scroll fly-out animation -->
+                    <div id="flying-scroll" class="flying-scroll hidden">
+                        <svg viewBox="0 0 50 40" width="50" height="40">
+                            <rect x="5" y="5" width="40" height="30" rx="3" fill="#fffdf2" stroke="#ff4081" stroke-width="2"/>
+                            <line x1="25" y1="5" x2="25" y2="35" stroke="#ff4081" stroke-width="2"/>
+                            <path d="M 10 10 Q 25 20 40 10" fill="none" stroke="#e91e63" stroke-width="1.5" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pop-up Modal for Sweet Message Scroll -->
+            <div id="message-modal" class="modal-overlay hidden">
+                <div class="modal-content scroll-paper">
+                    <!-- Cute SVG Seal -->
+                    <div class="scroll-seal">
+                        <svg viewBox="0 0 24 24" width="40" height="40">
+                            <circle cx="12" cy="12" r="10" fill="#ff4081" stroke="#fff" stroke-width="2"/>
+                            <path fill="#fff" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                    </div>
+                    <div class="scroll-body">
+                        <!-- message text wrapper with typing cursor element inside JS -->
+                        <p id="sweet-message-text" class="message-text"></p>
+                    </div>
+                    <button id="close-modal-btn" class="btn btn-secondary">Simpan Kembali</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Halaman 4: Friends' Wishes (Cork Bulletin Board) -->
+        <section id="page-4" class="page-section">
+            <div class="glass-card wishes-card cork-board">
+                <div class="cork-texture-overlay"></div>
+                <h2 class="section-title text-light-bg">Bulletin Board</h2>
+                <p class="section-subtitle text-light-bg">Papan doa & harapan hangat dari teman-teman dekat kita.</p>
+
+                <div class="wishes-grid">
+                    <!-- Wish Note 1 -->
+                    <div class="sticky-note note-color-1">
+                        <div class="push-pin pin-red"></div>
+                        <p class="note-content">"Happy anniversary ya kalian! Semoga hubungannya langgeng terus sampai pelaminan, dilancarkan rezekinya, dan selalu bahagia bersama!"</p>
+                        <p class="note-author">- Budi & Rina</p>
+                    </div>
+                    <!-- Wish Note 2 -->
+                    <div class="sticky-note note-color-2">
+                        <div class="push-pin pin-blue"></div>
+                        <p class="note-content">"Seneng banget liat kalian berdua cocok banget. Tetap saling mendukung dan sabar satu sama lain ya. Ditunggu seragam kondangannya!"</p>
+                        <p class="note-author">- Sarah Amanda</p>
+                    </div>
+                    <!-- Wish Note 3 -->
+                    <div class="sticky-note note-color-3">
+                        <div class="push-pin pin-yellow"></div>
+                        <p class="note-content">"Selamat hari jadian! Semoga kalian berdua selalu dipenuhi cinta, tawa, dan kebahagiaan setiap harinya. Best couple pokoknya!"</p>
+                        <p class="note-author">- Dimas Pratama</p>
+                    </div>
+                    <!-- Wish Note 4 -->
+                    <div class="sticky-note note-color-4">
+                        <div class="push-pin pin-green"></div>
+                        <p class="note-content">"Cinta itu bukan mencari orang yang sempurna, tapi saling melengkapi dengan sempurna. Selamat ya, moga makin harmonis!"</p>
+                        <p class="note-author">- Cindy Clarissa</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Halaman 5: Digital Envelope & Love Letter -->
+        <section id="page-5" class="page-section">
+            <div class="glass-card letter-section-card">
+                <h2 class="section-title">Surat Cinta Digital</h2>
+                <p class="section-subtitle">Ketuk amplop di bawah ini untuk membaca surat dariku.</p>
+                
+                <div class="envelope-container">
+                    <div id="envelope-interactive" class="envelope-interactive">
+                        <!-- The Envelope flaps -->
+                        <div class="envelope-back"></div>
+                        
+                        <!-- The Letter Paper (hidden inside, slides up on open) -->
+                        <div id="love-letter-paper" class="love-letter-paper">
+                            <h3 class="letter-salutation">Halo Sayang,</h3>
+                            <div class="letter-body-text">
+                                <p>Sejak pertama kali kita melangkah bersama pada tanggal 20 Oktober 2020, duniaku berubah menjadi jauh lebih indah, berwarna, dan penuh makna.</p>
+                                <p>Terima kasih ya sudah menjadi teman hidup terbaik, pendengar yang paling sabar, dan sandaran ternyaman di kala penat melanda. Bersamamu, aku belajar banyak hal tentang arti memberi tanpa pamrih dan mencintai dengan tulus.</p>
+                                <p>Hari ini, esok, dan seterusnya, aku berjanji untuk tetap berada di sampingmu, menggenggam erat tanganmu melewati musim demi musim kehidupan kita.</p>
+                                <p>Selamat hari istimewa kita. Aku sayang kamu selalu. ♥</p>
+                            </div>
+                            <p class="letter-sign">Selamanya milikmu,<br>Aku</p>
+                        </div>
+                        
+                        <!-- Envelope Front Pieces -->
+                        <div class="envelope-front"></div>
+                        <div class="envelope-top-flap"></div>
+                        
+                        <!-- Wax Heart Seal Button -->
+                        <div id="wax-heart-seal" class="wax-heart-seal">
+                            <svg viewBox="0 0 24 24" width="30" height="30">
+                                <path fill="#d81b60" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Global Navigation Controls (Hidden on page 1, controlled via JS) -->
+        <nav id="global-nav" class="global-nav hidden">
+            <button id="nav-prev-btn" class="btn btn-nav btn-secondary" aria-label="Halaman Sebelumnya">
+                <svg viewBox="0 0 24 24" width="20" height="20" style="vertical-align: middle; margin-right: 4px;">
+                    <path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+                </svg>
+                Kembali
+            </button>
+            <button id="nav-next-btn" class="btn btn-nav btn-primary" aria-label="Halaman Selanjutnya">
+                Lanjut
+                <svg viewBox="0 0 24 24" width="20" height="20" style="vertical-align: middle; margin-left: 4px;">
+                    <path fill="currentColor" d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                </svg>
+            </button>
+        </nav>
+    </main>
+
+    <!-- Local Script -->
+    <script src="js/script.js"></script>
+</body>
+</html>
